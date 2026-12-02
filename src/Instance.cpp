@@ -1,20 +1,72 @@
 #include "Instance.h"
 
+#include "Cell.h"
+#include "Term.h"
+#include "Net.h"
+
 namespace Netlist {
 
-Instance::Instance(Cell *owner, Cell *model, const std::string &) {} // TODO
-Instance::~Instance() {}                                             // TODO
+Instance::Instance(Cell *owner, Cell *model, const std::string &name)
+    : owner_(owner)
+    , masterCell_(model) // C'est le model
+    , name_(name) {
+  const std::vector<Term *> &terms = model->getTerms();
+
+  // Copy all terms
+  for (auto p = terms.rbegin(); p != terms.rend(); p--) {
+    Term *copyTerm = new Term(this, *p);
+    terms_.push_back(copyTerm);
+  }
+}
+
+Instance::~Instance() {
+  // Delete all terms
+  std::vector<Term *> &terms = terms_;
+  for (auto p = terms.begin(); p != terms.end(); p++) {
+    delete p.base();
+  }
+}
 
 const std::string &Instance::getName() const { return name_; }
 Cell *Instance::getMasterCell() const { return masterCell_; }
 Cell *Instance::getCell() const { return owner_; }
 const std::vector<Term *> &Instance::getTerms() const { return terms_; }
-Term *Instance::getTerm(const std::string &) const { return nullptr; } // TODO
+
+Term *Instance::getTerm(const std::string &name) const {
+  for (size_t i=0; i < terms_.size(); i++) {
+    if (terms_[i]->getName() == name) {
+      return terms_[i];
+    }
+  }
+  return nullptr;
+}
+
 Point Instance::getPosition() const { return position_; }
 
-bool Instance::connect(const std::string &name, Net *) { return false; } // TODO
-void Instance::add(Term *) {} // TODO
-void Instance::remove(Term *) {} // TODO
+bool Instance::connect(const std::string &name, Net *fil) { 
+  for (size_t i=0; i < terms_.size(); i++) {
+    if (terms_[i]->getName() == name) {
+      terms_[i]->setNet(fil);
+      return true;
+    }
+  }
+
+  return false; 
+} 
+void Instance::add(Term *term) {
+  terms_.push_back(term);
+}
+
+void Instance::remove(Term *term) {
+  for (size_t i=0; i < terms_.size(); i++) {
+    if (terms_[i]->getName() == term->getName()) {
+      terms_[i] = terms_[terms_.size()-1];
+      terms_.pop_back();
+      return;
+    }
+  }
+
+}  
 
 void Instance::setPosition(const Point &p) {
   position_.setX(p.getX());
