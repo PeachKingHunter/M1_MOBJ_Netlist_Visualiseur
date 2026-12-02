@@ -50,11 +50,11 @@ public:
 
 };
 
-Cell * Term::getCell() const {
+inline Cell * Term::getCell() const {
 	return (isExternal() ? static_cast<Cell *>(owner_) : nullptr);
 }
 
-Instance *Term::getInstance() const {
+inline Instance *Term::getInstance() const {
 	return (isInternal() ? static_cast<Instance *>(owner_) : nullptr);
 }
 
@@ -68,4 +68,6 @@ inline Term::Direction    Term::getDirection () const{return direction_;}
 inline Point              Term::getPosition  () const{return node_.getPosition();}
 inline Term::Type         Term::getType      () const {return type_;}
 inline void               Term::setDirection (Term::Direction dir) {direction_ = dir;}
+//inline Cell*              Term::getCell      () const{return isExternal() ? owner_ : nullptr;}
+//inline Instance*          Term::getInstance  () const{return isInternal() ? owner_ : nullptr;}
 }
