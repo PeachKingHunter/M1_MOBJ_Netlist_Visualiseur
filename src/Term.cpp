@@ -30,7 +30,13 @@ Term::~Term() {
   }
 } // TODO
 
-void Term::setNet(Net * net) {net_ = net; net_->add(&node_);}               // TODOK
+void Term::setNet(Net * net) {
+  if (!net)
+    return;
+  net_ = net; 
+  net_->add(&node_);
+}               // TODOK
+
 void Term::setNet(const std::string &name) {net_ = new Net(getOwnerCell(), name, type_); net_->add(&node_);} // TODOK
 void Term::setPosition(const Point &point) {
   this->node_.setPosition(point.getX(), point.getY());

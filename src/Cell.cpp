@@ -5,6 +5,7 @@
 #include  "Term.h"
 #include  "Net.h"
 #include  "Instance.h"
+#include <iostream>
 #include <ostream>
 
 
@@ -198,7 +199,15 @@ namespace Netlist {
     for (unsigned int i=0; i<nets_.size(); i++) {
       Net *net = nets_[i];
       if (net) {
-        // net->getNodes()[0]->toXml(std::ostream &stream)
+        cout << "    <net name=\"" << net->getName() << "\" type=\"" << (net->getType() == Term::Internal ? "Internal" : "External") << "\"/>" << endl;
+
+        for (int i=0; i < net->getNodes().size(); i++) {
+          if (net->getNodes()[i]) {
+            net->getNodes()[i]->toXml(cout);
+          }
+        }
+        
+        cout <<  "    </net>" << std::endl;
       }
     }
     cout <<  "  </nets>" << std::endl;

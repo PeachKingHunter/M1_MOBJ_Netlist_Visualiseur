@@ -3,6 +3,7 @@
 #include "Cell.h"
 #include "Net.h"
 #include "Term.h"
+#include <iostream>
 
 namespace Netlist {
 
@@ -13,9 +14,9 @@ Instance::Instance(Cell *owner, Cell *model, const std::string &name)
   const std::vector<Term *> &terms = model->getTerms();
 
   // Copy all terms
-  for (unsigned int i = 0; i < terms_.capacity(); i++) {
-    if (terms_[i]) {
-      Term *copyTerm = new Term(this, terms_[i]);
+  for (unsigned int i = 0; i < terms.size(); i++) {
+    if (terms[i]) {
+      Term *copyTerm = new Term(this, terms[i]);
       terms_.push_back(copyTerm);
     } else {
       terms_.push_back(nullptr);
@@ -40,8 +41,8 @@ Cell *Instance::getCell() const { return owner_; }
 const std::vector<Term *> &Instance::getTerms() const { return terms_; }
 
 Term *Instance::getTerm(const std::string &name) const {
-  for (size_t i = 0; i < terms_.size(); i++) {
-    if (terms_[i]->getName() == name) {
+  for (size_t i = 0; i < terms_.capacity(); i++) {
+    if (terms_[i] && terms_[i]->getName() == name) {
       return terms_[i];
     }
   }
@@ -51,15 +52,13 @@ Term *Instance::getTerm(const std::string &name) const {
 Point Instance::getPosition() const { return position_; }
 
 bool Instance::connect(const std::string &name, Net *fil) {
-  for (size_t i = 0; i < terms_.size(); i++) {
-    if (terms_[i]->getName() == name) {
-      terms_[i]->setNet(fil);
-      return true;
-    }
-  }
+  Term* term = getTerm(name);
+  if (term == NULL) return false;
 
-  return false;
+  term->setNet(fil);
+  return true;
 }
+
 void Instance::add(Term *term) { terms_.push_back(term); }
 
 void Instance::remove(Term *term) {

@@ -33,7 +33,7 @@ public:
 	inline bool               isInternal   () const;
 	inline bool               isExternal   () const;
 	inline const std::string& getName      () const;
-	inline const Node*        getNode      ();
+	inline Node*              getNode      ();
 	inline Net*               getNet       () const;
 	inline Cell*              getCell      () const;
 	       Cell*              getOwnerCell () const;
@@ -61,7 +61,7 @@ inline Instance *Term::getInstance() const {
 inline bool               Term::isInternal   () const{return type_ == Type::Internal;}
 inline bool               Term::isExternal   () const{return type_ == Type::External;}
 inline const std::string& Term::getName      () const{return name_;}
-inline const Node*        Term::getNode      () {return &node_;}
+inline Node*              Term::getNode      () {return &node_;}
 inline Net*               Term::getNet       () const{return net_;}
 
 inline Term::Direction    Term::getDirection () const{return direction_;}

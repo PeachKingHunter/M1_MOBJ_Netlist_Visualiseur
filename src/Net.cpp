@@ -9,7 +9,9 @@ Net::Net(Cell * owner,const std::string &name, Term::Type type)
  type_(type),
  id_(owner->newNetId()),
  nodes_ ()
- {} // TODOK
+ {
+  owner->add(this);
+ } // TODOK
 Net::~Net()
  {} // TODO
 
@@ -20,29 +22,35 @@ Term::Type Net::getType() const { return type_; }
 const std::vector<Node *> &Net::getNodes() const { return nodes_; }
 
 size_t Net::getFreeNodeId() const {
- for (long unsigned i = 0; i < nodes_.capacity(); i++) {
- if (nodes_[i] == nullptr)
- return nodes_[i]->getId();
- }
- return nodes_.capacity();
+  for (long unsigned i = 0; i < nodes_.size(); i++) {
+    if (nodes_[i] == nullptr)
+      // return nodes_[i]->getId();
+      return i;
+  }
+  return nodes_.capacity();
 }
 
 void Net::add(Node *node) { 
- 
- size_t index = this->getFreeNodeId();
- if (index != nodes_.capacity()) {
- this->nodes_.push_back(node);
- }
+
+  // ICI TODO
+  size_t index = this->getFreeNodeId();
+  if (index != nodes_.capacity()) {
+    nodes_.push_back(node);
+    node->setId(index);
+  } else {
+    nodes_.push_back(node);
+    node->setId(index);
+  }
 }
 
 bool Net::remove(Node * node) { 
- for (long unsigned i = 0; i < nodes_.capacity(); i++ ){
- if (nodes_[i]->getId() == node->getId()){
- nodes_[i] = nullptr; // peut etre qu'il faut supp le node aussi autre part
- return true;
- }
- }
- return false;
+  for (long unsigned i = 0; i < nodes_.capacity(); i++ ){
+    if (nodes_[i]->getId() == node->getId()){
+      nodes_[i] = nullptr; // peut etre qu'il faut supp le node aussi autre part
+      return true;
+    }
+  }
+  return false;
 
- } // TODOK
+} // TODOK
 } // namespace Netlist

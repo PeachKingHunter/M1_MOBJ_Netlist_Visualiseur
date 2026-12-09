@@ -30,7 +30,13 @@ namespace Netlist {
   inline Net* Node::getNet () const { return term_->getNet(); }
 
   void Node::toXml ( std::ostream& stream ) {
-    cout << "    <node term=\"" << term_->getName() << "\" ";
+    cout << "      <node term=\"" << term_->getName() << "\" ";
+
+    Instance *instance = term_->getInstance();
+    if (instance) {
+    cout << "instance=\"" << instance->getName() << "\" ";
+    }
+
     cout << "id=\"" << id_ << "\" ";
     cout << "x=\"" << position_.getX() << "\" ";
     cout << "y=\"" << position_.getY() << "\"/>" << endl;
