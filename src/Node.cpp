@@ -27,11 +27,13 @@ namespace Netlist {
     if (getNet()) getNet()->remove( this );
   }
 
-
   inline Net* Node::getNet () const { return term_->getNet(); }
 
-
-// Node::toXml() à écrire ici. // TODO
-
+  void Node::toXml ( std::ostream& stream ) {
+    cout << "    <node term=\"" << term_->getName() << "\" ";
+    cout << "id=\"" << id_ << "\" ";
+    cout << "x=\"" << position_.getX() << "\" ";
+    cout << "y=\"" << position_.getY() << "\"/>" << endl;
+  }
 
 }  // Netlist namespace.

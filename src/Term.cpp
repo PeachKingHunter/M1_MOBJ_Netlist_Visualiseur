@@ -8,12 +8,15 @@ namespace Netlist {
 
 Term::Term(Cell *cell, const std::string &name, Direction direction)
     : owner_(cell), name_(name), direction_(direction),
-      type_(Term::Type::External), net_(nullptr), node_(this) {} // TODOK
+      type_(Term::Type::External), net_(nullptr), node_(this) {
+        cell->add(this);
+      } // TODOK
 
 Term::Term(Instance *instance, const Term *modelTerm)
     : owner_(instance), name_(modelTerm->name_),
       direction_(modelTerm->direction_), type_(Term::Type::Internal),
-      net_(nullptr), node_(this, modelTerm->node_.getId()) {} // TODO
+      net_(nullptr), node_(this, modelTerm->node_.getId()) {
+      } // TODO
 
 Term::~Term() {
   if (net_){

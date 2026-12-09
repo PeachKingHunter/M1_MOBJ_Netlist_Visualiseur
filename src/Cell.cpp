@@ -163,9 +163,48 @@ namespace Netlist {
   { return maxNetIds_++; }
 
 
-  void  Cell::toXml ( ostream& stream ) { // TODO
-    cout << "toXml\n";
-     // Code of the toXml() method...
+  // TODO: ajouter les appelles à toXml pour les net / node
+  void Cell::toXml ( ostream& stream ) {
+    // Entête de cell
+    cout << "<?xml version=\"1.0\"?>" << std::endl;
+    cout << "<cell name=" << this->name_ << ">" << std::endl;
+
+    // Chaque terms de cell
+    cout <<  "  <terms>" << std::endl;
+    for (unsigned int i=0; i<terms_.size(); i++) {
+      Term *term = terms_[i];
+      if (term) {
+        cout <<  "    <term name=\"" << term->getName() << "\"" ;
+        cout <<  " direction=\"" << (term->getDirection() == 1 ? "In" : "Out") << "/>" << std::endl;
+      }
+    }
+    cout <<  "  </terms>" << std::endl;
+
+    // Chaque instances de cell
+    cout <<  "  <instances>" << std::endl;
+    for (unsigned int i=0; i<instances_.size(); i++) {
+      Instance *instance = instances_[i];
+      if (instance) {
+        cout << "    <instance name=\"" << instance->getName() << "\" ";
+        cout << "mastercell=\"" << instance->getMasterCell()->getName() << "\" ";
+        cout << "x=\"" << instance->getPosition().getX() << "\" ";
+        cout << "y=\"" << instance->getPosition().getY() << "\"/>" << endl;
+      }
+    }
+    cout <<  "  </instances>" << std::endl;
+
+    // Cahque nets de cell
+    cout <<  "  <nets>" << std::endl;
+    for (unsigned int i=0; i<nets_.size(); i++) {
+      Net *net = nets_[i];
+      if (net) {
+        // net->getNodes()[0]->toXml(std::ostream &stream)
+      }
+    }
+    cout <<  "  </nets>" << std::endl;
+
+    // Sortie de cell
+    cout << "</cell>" << std::endl;
   }
 
 

@@ -7,7 +7,7 @@
 #include <vector>
 #include "Indentation.h"
 #include "Point.h"
-
+#include <ostream>
 
 namespace Netlist {
 
@@ -28,6 +28,7 @@ namespace Netlist {
               Net*    getNet      () const;
       inline  Term*   getTerm     () const;
       inline  void    setId       ( size_t );
+              void    toXml       (std::ostream& stream);
     private:
                       Node        ( const Node& );
               Node&   operator=   ( const Node& );
