@@ -80,4 +80,13 @@ void Instance::setPosition(int x, int y) {
   position_.setY(y);
 }
 
+
+void Instance::toXml ( std::ostream& stream ) {
+  std::cout << "    <instance name=\"" << this->getName() << "\" ";
+  std::cout << "mastercell=\"" << this->getMasterCell()->getName() << "\" ";
+  std::cout << "x=\"" << this->getPosition().getX() << "\" ";
+  std::cout << "y=\"" << this->getPosition().getY() << "\"/>" << std::endl;
+}
+
+
 } // namespace Netlist

@@ -31,6 +31,7 @@ namespace Netlist {
     public:
         void  add    ( Node* );
         bool  remove ( Node* );
+        void toXml ( std::ostream& stream );
   };
 }
 

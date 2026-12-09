@@ -53,4 +53,16 @@ bool Net::remove(Node * node) {
   return false;
 
 } // TODOK
+  
+void Net::toXml ( std::ostream& stream ) {
+  std::cout << "    <net name=\"" << this->getName() << "\"";
+  std::cout << "type=\"" << (this->getType() == Term::Internal ? "Internal" : "External") << "\"/>" << std::endl;
+  for (int i=0; i < this->getNodes().size(); i++) {
+    if (this->getNodes()[i]) {
+      this->getNodes()[i]->toXml(std::cout);
+    }
+  }
+  std::cout <<  "    </net>" << std::endl;
+}
+
 } // namespace Netlist

@@ -3,6 +3,7 @@
 #include "Net.h"
 #include <ostream>
 #include "Instance.h"
+#include <ostream>
 
 namespace Netlist {
 
@@ -50,5 +51,10 @@ Cell*              Term::getOwnerCell () const{
     return static_cast<Cell*>(owner_);
   }
 };
+
+void Term::toXml ( std::ostream& stream ) {
+  std::cout <<  "    <term name=\"" << this->getName() << "\"" ;
+  std::cout <<  " direction=\"" << (this->getDirection() == 1 ? "In" : "Out") << "/>" << std::endl;
+}
 
 } // namespace Netlist
