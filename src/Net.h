@@ -1,6 +1,9 @@
 #pragma once
 
 
+#ifndef NETLIST_NET_H
+#define NETLIST_NET_H
+
 #include <ostream>
 #include "Term.h"
 namespace Netlist {
@@ -18,6 +21,7 @@ namespace Netlist {
         unsigned int        id_;
         Term::Type          type_;
         std::vector<Node*>  nodes_;
+        std::vector<Line*> lines_;
     public:
         Net     ( Cell*, const std::string&, Term::Type );
         ~Net     ();
@@ -27,11 +31,22 @@ namespace Netlist {
         unsigned int              getId         () const;
         Term::Type                getType       () const;
         const std::vector<Node*>& getNodes      () const;
+        Node *getNode      (int id) const;
         size_t                    getFreeNodeId () const;
+        inline const std::vector<Line*>& getLines () const;
     public:
         void  add    ( Node* );
+        void  add ( Line* line );
         bool  remove ( Node* );
-        void toXml ( std::ostream& stream );
+        bool  remove ( Line* line );
+        void toXml( std::ostream& ) const;
+        static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
+          return false;
+        }
   };
+
+  inline const std::vector<Line*>& Net::getLines () const
+  { return lines_; }
 }
 
+#endif

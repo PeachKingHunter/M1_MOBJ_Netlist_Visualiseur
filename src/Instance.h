@@ -38,6 +38,9 @@ class Instance{
         void  setPosition   ( const Point& );
         void  setPosition   ( int x, int y );
         void toXml ( std::ostream& stream );
+        static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
+          return false;
+        }
 };
 
 }

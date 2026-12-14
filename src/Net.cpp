@@ -21,6 +21,10 @@ unsigned int Net::getId() const { return id_; }
 Term::Type Net::getType() const { return type_; }
 const std::vector<Node *> &Net::getNodes() const { return nodes_; }
 
+Node *Net::getNode (int id) const { // TODO
+
+}
+
 size_t Net::getFreeNodeId() const {
   for (long unsigned i = 0; i < nodes_.size(); i++) {
     if (nodes_[i] == nullptr)
@@ -31,8 +35,6 @@ size_t Net::getFreeNodeId() const {
 }
 
 void Net::add(Node *node) { 
-
-  // ICI TODO
   size_t index = this->getFreeNodeId();
   if (index != nodes_.capacity()) {
     nodes_.push_back(node);
@@ -42,6 +44,9 @@ void Net::add(Node *node) {
     node->setId(index);
   }
 }
+
+void  Net::add ( Line* line )
+{ if (line) lines_.push_back( line ); }
 
 bool Net::remove(Node * node) { 
   for (long unsigned i = 0; i < nodes_.capacity(); i++ ){
@@ -54,7 +59,21 @@ bool Net::remove(Node * node) {
 
 } // TODOK
   
-void Net::toXml ( std::ostream& stream ) {
+bool  Net::remove ( Line* line )
+{
+  if (line) {
+    for ( std::vector<Line*>::iterator il = lines_.begin()
+        ; il != lines_.end() ; ++il ) {
+      if (*il == line) {
+        lines_.erase( il );
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+void Net::toXml ( std::ostream& stream ) const {
   std::cout << "    <net name=\"" << this->getName() << "\"";
   std::cout << "type=\"" << (this->getType() == Term::Internal ? "Internal" : "External") << "\"/>" << std::endl;
   for (int i=0; i < this->getNodes().size(); i++) {

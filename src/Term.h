@@ -21,7 +21,7 @@ private:
 	Direction     direction_;
 	Type          type_; // Internal -> Instance
 	Net*          net_; // External Cell
-	Node          node_; // Un objet complet Node
+	NodeTerm          node_; // Un objet complet Node
 public:
 		 Term ( Cell*    , const std::string& name, Direction );
 		 Term ( Instance*, const Term* modelTerm );
@@ -48,6 +48,9 @@ public:
          void  setPosition  ( const Point& );
          void  setPosition  ( int x, int y );
          void toXml ( std::ostream& stream );
+  static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
+    return false;
+  }
 };
 
 inline Cell * Term::getCell() const {

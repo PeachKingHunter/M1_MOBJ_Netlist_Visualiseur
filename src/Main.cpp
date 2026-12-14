@@ -1,20 +1,18 @@
 // -*- explicit-buffer-name: "Main.cpp<M1-MOBJ/4-5>" -*-
 
-#include <string>
-#include <sstream>
 #include <iostream>
-#include <memory>
-using namespace std;
+#include <string>
 
-#include "Term.h"
-#include "Net.h"
-#include "Instance.h"
 #include "Cell.h"
+#include "Instance.h"
+#include "Net.h"
+#include "Term.h"
+using namespace std;
 using namespace Netlist;
 
-
-int main ( int argc, char* argv[] )
-{
+int main(int argc, char *argv[]) {
+  // TME 4-5
+  /*
   cout << "\nConstruction du modele <and2>." << endl;
   Cell* and2 = new Cell ( "and2" );
   new Term( and2, "i0", Term::In  );
@@ -59,6 +57,24 @@ int main ( int argc, char* argv[] )
   ha_and2->connect( "i1", ha_b    );
   ha_and2->connect(  "q", ha_cout );
   halfadder->toXml( cout );
+  */
+
+  // TME 7
+  cout << "Chargement des modeles..." << endl;
+  Cell::load("vdd");
+  Cell::load("gnd");
+  Cell::load("TransistorN");
+  Cell::load("TransistorP");
+  Cell::load("and2");
+  Cell::load("or2");
+  Cell *xor2 = Cell::load("xor2");
+  Cell *halfadder = Cell::load("halfadder");
+
+  cout << "\nContenu du <xor2>:" << endl;
+  xor2->toXml(cout);
+
+  cout << "\nContenu du <halfadder>:" << endl;
+  halfadder->toXml(cout);
 
   return 0;
 }
