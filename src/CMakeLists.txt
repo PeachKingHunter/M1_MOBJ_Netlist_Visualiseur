@@ -28,10 +28,14 @@ find_package(LibXml2)
                                       Cell.h
                                       XmlUtil.h
                                       Line.h
-                                      Shape.h
                                       Symbol.h
-                                      BoxShape.h
                                       Box.h
+                                      shape/Shape.h
+                                      shape/BoxShape.h
+                                      shape/ElipseShape.h
+                                      shape/ArcShape.h
+                                      shape/LineShape.h
+                                      # shape/TermShape.h
                        )
 
                     set( cpps         Indentation.cpp
@@ -44,10 +48,14 @@ find_package(LibXml2)
                                       Main.cpp
                                       XmlUtil.cpp
                                       Line.cpp
-                                      Shape.cpp
                                       Symbol.cpp
-                                      BoxShape.cpp
                                       Box.cpp
+                                      shape/Shape.cpp
+                                      shape/BoxShape.cpp
+                                      shape/ElipseShape.cpp
+                                      shape/ArcShape.cpp
+                                      shape/LineShape.cpp
+                                      # shape/TermShape.cpp
                        )
 
         add_executable ( tme6        ${cpps} )
