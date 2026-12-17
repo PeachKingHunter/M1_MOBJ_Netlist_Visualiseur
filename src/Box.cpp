@@ -23,6 +23,5 @@ namespace Netlist {
     return *this;
   }
 
-
 }  // Netlist namespace.
 

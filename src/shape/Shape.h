@@ -15,6 +15,4 @@ private:
   Symbol *owner_;
 };
 
-
-
 } // namespace Netlist

@@ -35,7 +35,7 @@ find_package(LibXml2)
                                       shape/ElipseShape.h
                                       shape/ArcShape.h
                                       shape/LineShape.h
-                                      # shape/TermShape.h
+                                      shape/TermShape.h
                        )
 
                     set( cpps         Indentation.cpp
@@ -55,7 +55,7 @@ find_package(LibXml2)
                                       shape/ElipseShape.cpp
                                       shape/ArcShape.cpp
                                       shape/LineShape.cpp
-                                      # shape/TermShape.cpp
+                                      shape/TermShape.cpp
                        )
 
         add_executable ( tme6        ${cpps} )
