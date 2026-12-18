@@ -1,5 +1,7 @@
 #pragma once
 
+#include "XmlUtil.h"
+#include "Cell.h"
 
 #include "Point.h"
 #include "Term.h"
@@ -9,7 +11,6 @@
 namespace Netlist{
 
 class Net;
-class Cell;
 // class Term;
 //class Point;
 
@@ -38,9 +39,8 @@ class Instance{
         void  setPosition   ( const Point& );
         void  setPosition   ( int x, int y );
         void toXml ( std::ostream& stream );
-        static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
-          return false;
-        }
+
+    static Instance* fromXml ( Cell* cell, xmlTextReaderPtr reader );
 };
 
 }

@@ -4,8 +4,10 @@
 #ifndef NETLIST_NET_H
 #define NETLIST_NET_H
 
+#include "XmlUtil.h"
 #include <ostream>
 #include "Term.h"
+
 namespace Netlist {
 
   // Les *forward declarations* des autres objets de la
@@ -40,9 +42,7 @@ namespace Netlist {
         bool  remove ( Node* );
         bool  remove ( Line* line );
         void toXml( std::ostream& ) const;
-        static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
-          return false;
-        }
+        static Net* fromXml ( Cell* cell, xmlTextReaderPtr reader );
   };
 
   inline const std::vector<Line*>& Net::getLines () const

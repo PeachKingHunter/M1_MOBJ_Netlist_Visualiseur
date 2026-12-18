@@ -5,6 +5,7 @@
 #include "Term.h"
 #include <iostream>
 
+
 namespace Netlist {
 
 Instance::Instance(Cell *owner, Cell *model, const std::string &name)
@@ -88,5 +89,42 @@ void Instance::toXml ( std::ostream& stream ) {
   std::cout << "y=\"" << this->getPosition().getY() << "\"/>" << std::endl;
 }
 
+Instance* Instance::fromXml ( Cell* cell, xmlTextReaderPtr reader )
+{
+const xmlChar* instanceTag  = xmlTextReaderConstString        ( reader, (const xmlChar*)"instance" );
+const xmlChar* nodeName     = xmlTextReaderConstLocalName     ( reader );
+
+if (instanceTag == nodeName) {
+std::string instanceName   = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"       ) );
+std::string masterCellName = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"mastercell" ) );
+
+if (instanceName.empty() or masterCellName.empty()) {
+std::cerr << "[ERROR] \"name\" or \"masterCell\" attribute missing in <Term> tag (line:"
+<< xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+return NULL;
+}
+
+Cell* masterCell = Cell::find( masterCellName );
+if (not masterCell) {
+std::cerr << "[ERROR] Instance <" << instanceName << "> with unknown master Cell <" << masterCellName
+<< "> (line:" << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+return NULL;
+}
+
+Instance* instance = new Instance ( cell, masterCell, instanceName );
+int       x        = 0;
+int       y        = 0;
+if (   xmlGetIntAttribute( reader, "x", x )
+and xmlGetIntAttribute( reader, "y", y )) {
+instance->setPosition( x, y );
+}
+
+return instance;
+}
+
+std::cerr << "[ERROR] Instance::fromXml(): Unknown or misplaced tag <" << nodeName << "> (line:"
+<< xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+return NULL;
+}
 
 } // namespace Netlist

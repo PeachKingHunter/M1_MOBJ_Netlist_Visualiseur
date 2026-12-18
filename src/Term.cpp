@@ -57,4 +57,52 @@ void Term::toXml ( std::ostream& stream ) {
   std::cout <<  " direction=\"" << (this->getDirection() == 1 ? "In" : "Out") << "/>" << std::endl;
 }
 
+
+Term::Type Term::toType (std::string) { // TODO
+  return Term::Type::External;
+  // return Term::Type::Internal;
+}
+
+  Term* Term::fromXml ( Cell* cell, xmlTextReaderPtr reader )
+  {
+    const xmlChar* termTag  = xmlTextReaderConstString        ( reader, (const xmlChar*)"term" );
+    const xmlChar* nodeName = xmlTextReaderConstLocalName     ( reader );
+
+    if (termTag == nodeName) {
+      std::string termName = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name"      ) );
+      std::string  dirName = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"direction" ) );
+
+      if (termName.empty()) {
+        std::cerr << "[ERROR] \"name\" attribute missing in <Term> tag (line:"
+             << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+        return NULL;
+      }
+      if (dirName.empty()) {
+        std::cerr << "[WARNING] Missing \"direction\" attribute on <" << termName << "> of Cell <"
+             << cell->getName() << ">." << std::endl;
+        dirName = "In";
+      }
+
+      Term* term = new Term ( cell, termName, toDirection(dirName) );
+
+      int x = 0;
+      int y = 0;
+      if (   xmlGetIntAttribute( reader, "x", x )
+         and xmlGetIntAttribute( reader, "y", y )) {
+        term->setPosition( x, y );
+      }
+
+      return term;
+    }
+
+    std::cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
+         << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+    return NULL;
+  }
+
+  Term::Direction    Term::toDirection ( std::string ) {
+    return Term::Direction::Unknown; // TODO
+  }
+
+
 } // namespace Netlist

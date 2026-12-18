@@ -42,15 +42,14 @@ public:
 	inline Point              getPosition  () const;
 	inline Type               getType      () const;
 
+  static Type  toType       (std::string);
          void  setNet       ( Net* );
          void  setNet       ( const std::string& );
   inline void  setDirection ( Direction );
          void  setPosition  ( const Point& );
          void  setPosition  ( int x, int y );
          void toXml ( std::ostream& stream );
-  static bool fromXml(Cell *cell, xmlTextReaderPtr ) {
-    return false;
-  }
+  static Term* fromXml ( Cell* cell, xmlTextReaderPtr reader );
 };
 
 inline Cell * Term::getCell() const {

@@ -10,6 +10,7 @@ public:
   ~LineShape();
   Box getBoundingBox() const;
   void toXml ( std::ostream& stream ) const;
+  static LineShape* fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) ;
 
 private:
   int x1_;

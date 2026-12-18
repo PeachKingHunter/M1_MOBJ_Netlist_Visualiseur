@@ -1,5 +1,6 @@
 #include "Net.h"
 #include "Cell.h"
+#include "Line.h"
 
 namespace Netlist {
 
@@ -83,5 +84,65 @@ void Net::toXml ( std::ostream& stream ) const {
   }
   std::cout <<  "    </net>" << std::endl;
 }
+
+  Net* Net::fromXml ( Cell* cell, xmlTextReaderPtr reader )
+  {
+    const xmlChar* netTag   = xmlTextReaderConstString   ( reader, (const xmlChar*)"net" );
+    const xmlChar* nodeName = xmlTextReaderConstLocalName( reader );
+    Net*           net      = NULL;
+
+    if (netTag == nodeName) {
+      std::string netName = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"name" ) );
+      std::string netType = xmlCharToString( xmlTextReaderGetAttribute( reader, (const xmlChar*)"type" ) );
+
+      if (netName.empty() or netType.empty()) {
+        std::cerr << "[ERROR] \"name\" or \"type\" attribute missing in <net> tag (line:"
+             << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+        return NULL;
+      }
+
+      net = new Net ( cell, netName, Term::toType(netType) );
+
+      while ( true ) {
+        int status = xmlTextReaderRead(reader);
+        if (status != 1) {
+          if (status != 0) {
+            std::cerr << "[ERROR] Net::fromXml(): Unexpected termination of the XML parser." << std::endl;
+          }
+          break;
+        }
+        
+        switch ( xmlTextReaderNodeType(reader) ) {
+          case XML_READER_TYPE_COMMENT:
+          case XML_READER_TYPE_WHITESPACE:
+          case XML_READER_TYPE_SIGNIFICANT_WHITESPACE:
+            continue;
+        }
+        
+        const xmlChar* nodeName = xmlTextReaderConstLocalName     ( reader );
+
+        if (nodeName == netTag) {
+          if (xmlTextReaderNodeType(reader) != XML_READER_TYPE_END_ELEMENT) {
+            std::cerr << "[ERROR] No closing </net> tag (line:"
+                 << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+          }
+          break;
+        }
+
+        if (Node::fromXml(net,reader)) continue;
+        if (Line::fromXml(net,reader)) continue;  // TME7
+
+        std::cerr << "[ERROR] Net::fromXml(): Unknown or misplaced tag <" << nodeName << "> (line:"
+             << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+        return net;
+      }
+    } else
+      std::cerr << "[ERROR] Net::fromXml(): Unknown or misplaced tag <" << nodeName << "> (line:"
+           << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
+
+    return net;
+  }
+
+
 
 } // namespace Netlist
