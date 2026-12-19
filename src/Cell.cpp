@@ -2,6 +2,8 @@
 
 #include  <cstdlib>
 #include  <fstream>
+#include <iostream>
+#include <ostream>
 #include  "XmlUtil.h"
 #include  "Cell.h"
 #include  "Term.h"
@@ -273,6 +275,7 @@ namespace Netlist {
 
       const xmlChar* nodeName = xmlTextReaderConstLocalName( reader );
 
+      // cout << state << endl;
       switch ( state ) {
         case Init:
           if (cellTag == nodeName) {
@@ -293,6 +296,7 @@ namespace Netlist {
           }
           break;
         case EndTerms:
+          // cout << "spe: " << EndTerms << endl;
           if ( (nodeName == termsTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_END_ELEMENT) ) {
             state = BeginInstances;
             continue;
@@ -301,12 +305,14 @@ namespace Netlist {
           }
           break;
         case BeginInstances:
+          // cout <<  "spe: " << BeginInstances << endl;
           if ( (nodeName == instancesTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_ELEMENT) ) {
             state = EndInstances;
             continue;
           }
           break;
         case EndInstances:
+          // cout <<  "spe: " << EndInstances << endl;
           if ( (nodeName == instancesTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_END_ELEMENT) ) {
             state = BeginNets;
             continue;
@@ -315,20 +321,24 @@ namespace Netlist {
           }
           break;
         case BeginNets:
+          // cout <<  "spe: " << BeginNets << endl;
           if ( (nodeName == netsTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_ELEMENT) ) {
             state = EndNets;
             continue;
           }
           break;
         case EndNets:
+          // cout <<  "spe: " << EndNets << endl;
           if ( (nodeName == netsTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_END_ELEMENT) ) {
             state = BeginSymbol;  // TME7
+            state = EndCell;  // Ligne pour ski le symbole puisque pas encore fait TODO
             continue;
           } else {
             if (Net::fromXml(cell,reader)) continue;
           }
           break;
         case BeginSymbol:  // TME7
+          // cout <<  "spe8: " << BeginSymbol << endl;
           if ( (nodeName == symbolTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_ELEMENT) ) {
             if (Symbol::fromXml(cell,reader)) {
               state = EndCell;
@@ -337,6 +347,8 @@ namespace Netlist {
           }
           break;
         case EndCell:
+          // cout <<  "spe9: " << BeginSymbol << endl;
+          // cout << EndCell << endl;
           if ( (nodeName == cellTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_END_ELEMENT) ) {
             continue;
           }

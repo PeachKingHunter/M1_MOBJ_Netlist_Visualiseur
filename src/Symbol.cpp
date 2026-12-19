@@ -11,5 +11,8 @@ TermShape *Symbol::getTermShape(Term *) const {return nullptr;} // TODO
 void Symbol::add(Shape *) {} // TODO
 void Symbol::remove(Shape *) {} // TODO
 void Symbol::toXml(std::ostream &) const {} // TODO
+Symbol* Symbol::fromXml ( Cell*cell, xmlTextReaderPtr ) { // TODO mais surement donnée
+  return new Symbol(cell);
+}
 
 } // namespace Netlist

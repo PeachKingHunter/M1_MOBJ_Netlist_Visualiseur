@@ -35,9 +35,7 @@ namespace Netlist {
       Cell*                owner_;
       std::vector<Shape*>  shapes_;
     public:
-      static Symbol*             fromXml         ( Cell*, xmlTextReaderPtr ) { // TODO
-        return  nullptr;
-      }
+      static Symbol*             fromXml         ( Cell*, xmlTextReaderPtr );
   };
 
 
