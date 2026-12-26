@@ -13,11 +13,11 @@ public:
   TermShape(Symbol *s, std::string termName,int x1, int y1, NameAlign align);
   ~TermShape();
   Box getBoundingBox() const;
-  void toXml ( std::ostream& stream ) const;
   Term *getTerm();
   NameAlign getAlign();
   inline int getX() {return x1_;}
-  inline int getY() {return x1_;}
+  inline int getY() {return y1_;}
+  void toXml ( std::ostream& stream ) const;
   static TermShape* fromXml ( Symbol* owner, xmlTextReaderPtr reader ) ;
   friend std::ostream& operator<< ( std::ostream& stream, TermShape::NameAlign align );
 

@@ -33,7 +33,7 @@ namespace Netlist {
         unsigned int              getId         () const;
         Term::Type                getType       () const;
         const std::vector<Node*>& getNodes      () const;
-        Node *getNode      (int id) const;
+        Node *getNode      (unsigned int id) const;
         size_t                    getFreeNodeId () const;
         inline const std::vector<Line*>& getLines () const;
     public:

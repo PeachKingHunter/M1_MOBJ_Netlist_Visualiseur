@@ -5,14 +5,15 @@
 namespace Netlist {
 
 Net::Net(Cell * owner,const std::string &name, Term::Type type)
- : owner_(owner),
- name_(name),
- type_(type),
- id_(owner->newNetId()),
- nodes_ ()
- {
+   : owner_(owner)
+   , name_(name)
+   , id_(owner->newNetId())
+   , type_(type)
+   , nodes_ ()
+{
   owner->add(this);
- } // TODOK
+} // TODOK
+
 Net::~Net()
  {} // TODO
 
@@ -22,8 +23,12 @@ unsigned int Net::getId() const { return id_; }
 Term::Type Net::getType() const { return type_; }
 const std::vector<Node *> &Net::getNodes() const { return nodes_; }
 
-Node *Net::getNode (int id) const { // TODO
-
+Node *Net::getNode (unsigned int id) const {
+  for (auto node : nodes_) {
+    if (node->getId() == id)
+      return node;
+  }
+  return nullptr;
 }
 
 size_t Net::getFreeNodeId() const {
@@ -77,7 +82,7 @@ bool  Net::remove ( Line* line )
 void Net::toXml ( std::ostream& stream ) const {
   std::cout << "    <net name=\"" << this->getName() << "\"";
   std::cout << "type=\"" << (this->getType() == Term::Internal ? "Internal" : "External") << "\"/>" << std::endl;
-  for (int i=0; i < this->getNodes().size(); i++) {
+  for (long unsigned int i=0; i < this->getNodes().size(); i++) {
     if (this->getNodes()[i]) {
       this->getNodes()[i]->toXml(std::cout);
     }

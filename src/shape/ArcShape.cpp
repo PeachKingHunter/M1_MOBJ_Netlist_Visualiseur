@@ -8,8 +8,8 @@ namespace Netlist {
 ArcShape::ArcShape(Symbol *s, const Box &b, int start, int span) 
   : Shape(s)
   , box_() 
-  , span_(span)
   , start_(start)
+  , span_(span)
 {
   box_ = new Box(b);
 }
@@ -17,8 +17,8 @@ ArcShape::ArcShape(Symbol *s, const Box &b, int start, int span)
 ArcShape::ArcShape(Symbol *s, int x1, int y1, int x2, int y2, int start, int span) 
   : Shape(s)
   , box_() 
-  , span_(span)
   , start_(start)
+  , span_(span)
 {
   box_ = new Box(x1, y1, x2, y2);
 }
