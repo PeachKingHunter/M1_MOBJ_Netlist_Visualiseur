@@ -29,7 +29,7 @@ if (lineTag    == nodeName) shape =    LineShape::fromXml( owner, reader );
 if (termTag    == nodeName) shape =    TermShape::fromXml( owner, reader );
 
 if (shape == NULL)
-std::cerr << "[ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
+std::cerr << "SHAPE: [ERROR] Unknown or misplaced tag <" << nodeName << "> (line:"
 << xmlTextReaderGetParserLineNumber(reader) << ")." << std::endl;
 
 return shape;

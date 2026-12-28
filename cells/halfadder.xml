@@ -29,4 +29,14 @@
       <node term="q" instance="xor2_1" id="9"/>
     </net>
   </nets>
+  <symbol>
+    <box x1="-5" y1="115" x2="5" y2="125"/>
+    <term name="a" x1="0" y1="120" align="top_left"/>
+    <box x1="-5" y1="195" x2="5" y2="205"/>
+    <term name="b" x1="0" y1="200" align="top_left"/>
+    <ellipse x1="295" y1="75" x2="305" y2="85"/>
+    <term name="sout" x1="300" y1="80" align="top_right"/>
+    <ellipse x1="295" y1="225" x2="305" y2="235"/>
+    <term name="cout" x1="300" y1="230" align="top_right"/>
+  </symbol>
 </cell>

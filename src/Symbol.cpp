@@ -64,6 +64,11 @@ void Symbol::add(Shape *shape) {
   if (!shape)
     return;
 
+  // Verif non existe
+  for (size_t i = 0; i < shapes_.size(); i++) {
+    if (shapes_[i] == shape) return;
+  }
+
   shapes_.push_back(shape);
 }
 

@@ -6,4 +6,12 @@
   </terms>
   <instances> </instances>
   <nets> </nets>
+  <symbol>
+    <box x1="-5" y1="55" x2="5" y2="65"/>
+    <term name="i0" x1="0" y1="60" align="top_left"/>
+    <box x1="-5" y1="15" x2="5" y2="25"/>
+    <term name="i1" x1="0" y1="20" align="top_left"/>
+    <ellipse x1="95" y1="35" x2="105" y2="45"/>
+    <term name="q" x1="100" y1="40" align="top_right"/>
+  </symbol>
 </cell>

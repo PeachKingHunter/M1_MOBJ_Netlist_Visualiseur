@@ -7,7 +7,7 @@ namespace Netlist {
 
 ElipseShape::ElipseShape(Symbol *s, const Box &b) 
   : Shape(s)
-  , box_(&b) 
+  , box_(new Box(b)) 
 {
 }
 

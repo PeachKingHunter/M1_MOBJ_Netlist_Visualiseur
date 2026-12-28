@@ -331,7 +331,7 @@ namespace Netlist {
           // cout <<  "spe: " << EndNets << endl;
           if ( (nodeName == netsTag) and (xmlTextReaderNodeType(reader) == XML_READER_TYPE_END_ELEMENT) ) {
             state = BeginSymbol;  // TME7
-            state = EndCell;  // Ligne pour ski le symbole puisque pas encore fait TODO
+            // state = EndCell;  // Ligne pour ski le symbole puisque pas encore fait TODO
             continue;
           } else {
             if (Net::fromXml(cell,reader)) continue;
