@@ -1,7 +1,7 @@
 #include "CellViewer.h"
 #include "CellWidget.h"
 
-#include <QtGui/qwidget.h>
+#include <QWidget>
 #include <cstdio>
 #include <iostream>
 #include <qmainwindow.h>
@@ -12,10 +12,10 @@
 #include <QMenuBar>
 
 CellViewer::CellViewer(QWidget *parent)
-    : QMainWindow(parent), cellWidget_(NULL)
-// , saveCellDialog_(NULL)
+    : QMainWindow(parent), cellWidget_(NULL), saveCellDialog_(NULL)
 {
   cellWidget_ = new CellWidget();
+  saveCellDialog_ = new SaveCellDialog(); 
   setCentralWidget(cellWidget_);
 
   // Créer le menu au dessus
@@ -51,6 +51,9 @@ void CellViewer::setCell(Cell *) {}                   // TODO
                                                       //
 void CellViewer::saveCell() {                         // TODO
   std::cout << "bouton save clické\n";
+  QString msg = QString("Veuillez entrer un nom");
+  saveCellDialog_->run(msg);
+
 }
 
 void CellViewer::openCell() { // TODO

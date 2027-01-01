@@ -1,3 +1,4 @@
+#include "SaveCellDialog.h"
 #include "QMainWindow"
 #include "Cell.h"
 // #include "CellLibs.h"
@@ -23,5 +24,5 @@ class CellViewer : public QMainWindow {
     CellWidget*      cellWidget_;
     // CellsLib*        cellsLib_;         // TME9+.
     // InstancesWidget* instancesWidget_;  // TME9+.
-    // SaveCellDialog*  saveCellDialog_;
+    SaveCellDialog*  saveCellDialog_;
 };

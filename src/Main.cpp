@@ -1,7 +1,7 @@
 // -*- explicit-buffer-name: "Main.cpp<M1-MOBJ/4-5>" -*-
 
 #include <iostream>
-#include <qapplication.h>
+#include <QApplication>
 #include <string>
 
 #include "Cell.h"
