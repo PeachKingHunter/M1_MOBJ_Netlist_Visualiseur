@@ -15,7 +15,8 @@ CellViewer::CellViewer(QWidget *parent)
     : QMainWindow(parent), cellWidget_(NULL), saveCellDialog_(NULL)
 {
   cellWidget_ = new CellWidget();
-  saveCellDialog_ = new SaveCellDialog(); 
+  saveCellDialog_ = new SaveCellDialog();
+  OpenCellDialog_ = new OpenCellDialog();
   setCentralWidget(cellWidget_);
 
   // Créer le menu au dessus
@@ -58,4 +59,6 @@ void CellViewer::saveCell() {                         // TODO
 
 void CellViewer::openCell() { // TODO
   std::cout << "bouton load clické\n";
+  QString msg = QString("Veuillez entrer un nom");
+  OpenCellDialog_->run(msg);
 }
