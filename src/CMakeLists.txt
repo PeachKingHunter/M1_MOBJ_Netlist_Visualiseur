@@ -10,9 +10,9 @@
  set (CMAKE_INSTALL_PREFIX       "../install" )
 
  find_package(LibXml2 REQUIRED)
- #find_package(Qt4     REQUIRED) #TODO Garder le qt4
- find_package(Qt5 COMPONENTS Core Gui Widgets REQUIRED)
- #include(${QT_USE_FILE})
+ find_package(Qt4     REQUIRED) #TODO Garder le qt4
+ # find_package(Qt5 COMPONENTS Core Gui Widgets REQUIRED)
+ include(${QT_USE_FILE})
 
     include_directories( ${SCHEMATIC_SOURCE_DIR}
                          ${LIBXML2_INCLUDE_DIR}
@@ -78,12 +78,12 @@
                                       Main.cpp
                        )
 
-           #qt4_wrap_cpp( mocCpps      ${mocIncludes} )
-           qt5_wrap_cpp( mocCpps      ${mocIncludes} )
+           qt4_wrap_cpp( mocCpps      ${mocIncludes} )
+           # qt5_wrap_cpp( mocCpps      ${mocIncludes} )
 
          add_executable( tme810       ${cpps} ${mocCpps} )
-  #target_link_libraries( tme810       ${QT_LIBRARIES} ${LIBXML2_LIBRARIES} )
-  target_link_libraries( tme810       Qt5::Widgets ${LIBXML2_LIBRARIES} )
+  target_link_libraries( tme810       ${QT_LIBRARIES} ${LIBXML2_LIBRARIES} )
+  # target_link_libraries( tme810       Qt5::Widgets ${LIBXML2_LIBRARIES} )
                 install( TARGETS      tme810                      DESTINATION bin )
                 install( FILES        ${includes} ${mocIncludes}  DESTINATION include )
 

@@ -1,6 +1,7 @@
 #include "CellViewer.h"
 #include "CellWidget.h"
 #include "CellsLib.h"
+#include "CellsModel.h"
 
 #include <QWidget>
 #include <cstddef>
@@ -20,11 +21,15 @@ using namespace std;
 
 CellViewer::CellViewer(QWidget *parent)
     : QMainWindow(parent), cellWidget_(NULL), saveCellDialog_(NULL) {
+
+  // Les Variables
   cellWidget_ = new CellWidget();
   saveCellDialog_ = new SaveCellDialog();
   OpenCellDialog_ = new OpenCellDialog();
   instancesWidget_ = new InstancesWidget();
+
   cellsLib_ = new CellsLib(this);
+  cellsLib_->setCellViewer(this);
 
   // setCentralWidget(cellWidget_);
   setCentralWidget(cellsLib_);
@@ -62,13 +67,20 @@ CellViewer::~CellViewer() {
 }
 
 Cell *CellViewer::getCell() const { return cell_; }
-void CellViewer::setCell(Cell *cell) { cell_ = cell; }
+void CellViewer::setCell(Cell *cell) {
+  cell_ = cell;
+  cellWidget_->setCell(cell);
+}
+
+// Fonctions appelé sur l'appuie d'un bouton
 void CellViewer::saveCell() {
-  std::cout << "bouton save clické\n";
+  std::cout << "-> Button appuyé: Save Cell\n";
+
   QString msg = QString("Veuillez entrer un nom");
   saveCellDialog_->run(msg);
 
   // Recup la cell
+  std::cout << "Récupère la cell en mémoire" << std::endl;
   Cell *cell = getCell();
   if (cell == nullptr)
     return;
@@ -77,26 +89,35 @@ void CellViewer::saveCell() {
   string name = "./cells/" + msg.toStdString() + ".xml";
   ofstream file(name);
   cell->toXml(file);
+  std::cout << "Cell sauvegarder sous le chemin: \"" << name << "\""
+            << std::endl
+            << std::endl;
 }
 
 void CellViewer::openCell() { // TODO
-  std::cout << "bouton open clické\n";
+  std::cout << "-> Button appuyé: Open Cell\n";
+
   QString msg = QString("Veuillez entrer un nom");
   OpenCellDialog_->run(msg);
   string name = msg.toStdString();
 
   // Cherche si en mémoire
+  std::cout << "Recherche de la cell" << std::endl;
   Cell *cell = Cell::find(name);
 
-  // Load la cell
+  // Load la cell si pas en mémoire
   if (cell == NULL)
     cell = Cell::load(name);
 
   // Ajout en focus
-  if (cell != NULL)
+  if (cell != NULL) {
     setCell(cell);
+    cellsLib_->getBaseModel()->refresh();
+    std::cout << "Cell charger et focus" << std::endl;
+    std::cout << "Son nom: " << cell->getName() << std::endl << std::endl;
+  }
 }
 
-void CellViewer::showInstancesWidget(){
-    std::cout << "bouton widget clické\n";
+void CellViewer::showInstancesWidget() {
+  std::cout << "-> Button appuyé: Show Widget" << std::endl << std::endl;
 }

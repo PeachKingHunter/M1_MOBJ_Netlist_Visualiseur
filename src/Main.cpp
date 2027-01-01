@@ -17,6 +17,11 @@ using namespace Netlist;
 int main(int argc, char *argv[]) {
   // TME 4-5
   /*
+  cout << endl;
+  cout << "---------------------" << endl;
+  cout << "------ TME 4-5 ------" << endl;
+  cout << "---------------------" << endl;
+  cout << endl;
   cout << "\nConstruction du modele <and2>." << endl;
   Cell* and2 = new Cell ( "and2" );
   new Term( and2, "i0", Term::In );
@@ -107,23 +112,34 @@ int main(int argc, char *argv[]) {
   */
 
   // TME 7
-  // cout << "Chargement des modeles..." << endl;
-  // Cell::load("vdd");
-  // Cell::load("gnd");
-  // Cell::load("TransistorN");
-  // Cell::load("TransistorP");
-  // Cell::load("and2");
-  // Cell::load("or2");
-  // Cell *xor2 = Cell::load("xor2");
-  // Cell *halfadder = Cell::load("halfadder");
-  //
-  // cout << "\nContenu du <xor2>:" << endl;
-  // xor2->toXml(cout);
-  //
-  // cout << "\nContenu du <halfadder>:" << endl;
-  // halfadder->toXml(cout);
+  cout << endl;
+  cout << "-------------------" << endl;
+  cout << "------ TME 7 ------" << endl;
+  cout << "-------------------" << endl;
+  cout << endl;
+
+  cout << "Chargement des modeles..." << endl;
+  Cell::load("vdd");
+  Cell::load("gnd");
+  Cell::load("TransistorN");
+  Cell::load("TransistorP");
+  Cell::load("and2");
+  Cell::load("or2");
+  Cell *xor2 = Cell::load("xor2");
+  Cell *halfadder = Cell::load("halfadder");
+
+  cout << "\nContenu du <xor2>:" << endl;
+  xor2->toXml(cout);
+
+  cout << "\nContenu du <halfadder>:" << endl;
+  halfadder->toXml(cout);
 
   // TME 8-10
+  cout << endl;
+  cout << "----------------------" << endl;
+  cout << "------ TME 8-10 ------" << endl;
+  cout << "----------------------" << endl;
+  cout << endl;
 
   QApplication app(argc, argv);
 

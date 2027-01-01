@@ -59,7 +59,7 @@ void Term::toXml ( std::ostream& stream ) {
   stream <<  " x=\"" << getPosition().getX() << "\"";
   stream <<  " y=\"" << getPosition().getY() << "\"";
   stream << " />" << std::endl;
-  std::cout << this->getDirection();
+  // std::cout << this->getDirection();
 }
 
 

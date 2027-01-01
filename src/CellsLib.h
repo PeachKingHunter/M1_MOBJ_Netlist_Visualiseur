@@ -1,10 +1,11 @@
-#include "CellsModel.h"
+// #include "CellsModel.h"
 
 #include <QPushButton>
 #include <QTableView>
 #include <QWidget>
 
 class CellViewer;
+class CellsModel;
 
 class CellsLib : public QWidget {
   Q_OBJECT;

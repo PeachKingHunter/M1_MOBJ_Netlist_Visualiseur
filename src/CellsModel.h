@@ -1,4 +1,5 @@
 #include <QAbstractTableModel>
+#include <QtCore/qobjectdefs.h>
 
 #include "Cell.h"
 
@@ -11,12 +12,16 @@ public:
   CellsModel(QObject *parent = nullptr);
   ~CellsModel();
 public:
-  // void refresh();
+  int rowCount(const QModelIndex &parent = QModelIndex()) const;
+  int columnCount(const QModelIndex &parent = QModelIndex()) const;
+
+  QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const;
+  QVariant headerData(int section, Qt::Orientation orientation,
+                      int role = Qt::DisplayRole) const;
+
+  void refresh();
+
   // void setCell(Cell *cell);
   // Cell *getModel(int row) const;
-  // int rowCount(const QModelIndex &parent = QModelIndex()) const;
-  // int columnCount(const QModelIndex &parent = QModelIndex()) const;
-  // QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const;
-  // QVariant headerData(int section, Qt::Orientation orientation,
-  //                     int role = Qt::DisplayRole) const;
+
 };
