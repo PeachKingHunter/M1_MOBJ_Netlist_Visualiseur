@@ -37,12 +37,12 @@ namespace Netlist {
     virtual void    resizeEvent        ( QResizeEvent* );
     protected:
     virtual void    paintEvent         ( QPaintEvent* );
-    virtual void    keyPressEvent      ( QKeyEvent* );
+    // virtual void    keyPressEvent      ( QKeyEvent* );
     public slots:
-      void    goLeft             ();
-    void    goRight            ();
-    void    goUp               ();
-    void    goDown             ();
+    //   void    goLeft             ();
+    // void    goRight            ();
+    // void    goUp               ();
+    // void    goDown             ();
     private:
     Cell* cell_;
     Box   viewport_;

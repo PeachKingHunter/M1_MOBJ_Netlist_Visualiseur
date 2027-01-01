@@ -10,7 +10,7 @@
 #include  "Term.h"
 #include  "Instance.h"
 #include  "Symbol.h"
-#include  "Shape.h"
+#include  "shape/Shape.h"
 #include  "Cell.h"
 #include  "Line.h"
 #include  "Node.h"

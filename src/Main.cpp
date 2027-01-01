@@ -1,12 +1,16 @@
 // -*- explicit-buffer-name: "Main.cpp<M1-MOBJ/4-5>" -*-
 
 #include <iostream>
+#include <qapplication.h>
 #include <string>
 
 #include "Cell.h"
 #include "Instance.h"
 #include "Net.h"
 #include "Term.h"
+
+#include "CellViewer.h"
+
 using namespace std;
 using namespace Netlist;
 
@@ -73,8 +77,9 @@ int main(int argc, char *argv[]) {
   Net* fa_carry_1 = new Net ( fulladder, "fa_carry_1", Term::External );
   Net* fa_carry_2 = new Net ( fulladder, "fa_carry_2", Term::External );
   Net* or_cout = new Net ( fulladder, "cout", Term::External );
-  Instance* halfadder1 = new Instance ( halfadder, Cell::find("halfadder"), "halfadder1");
-  Instance* halfadder2 = new Instance ( halfadder, Cell::find("halfadder"), "halfadder2");
+  Instance* halfadder1 = new Instance ( halfadder, Cell::find("halfadder"),
+  "halfadder1"); Instance* halfadder2 = new Instance ( halfadder,
+  Cell::find("halfadder"), "halfadder2");
 
   fulladder->connect("cin", cin);
   halfadder2->connect("a", cin);
@@ -102,21 +107,28 @@ int main(int argc, char *argv[]) {
   */
 
   // TME 7
-  cout << "Chargement des modeles..." << endl;
-  Cell::load("vdd");
-  Cell::load("gnd");
-  Cell::load("TransistorN");
-  Cell::load("TransistorP");
-  Cell::load("and2");
-  Cell::load("or2");
-  Cell *xor2 = Cell::load("xor2");
-  Cell *halfadder = Cell::load("halfadder");
+  // cout << "Chargement des modeles..." << endl;
+  // Cell::load("vdd");
+  // Cell::load("gnd");
+  // Cell::load("TransistorN");
+  // Cell::load("TransistorP");
+  // Cell::load("and2");
+  // Cell::load("or2");
+  // Cell *xor2 = Cell::load("xor2");
+  // Cell *halfadder = Cell::load("halfadder");
+  //
+  // cout << "\nContenu du <xor2>:" << endl;
+  // xor2->toXml(cout);
+  //
+  // cout << "\nContenu du <halfadder>:" << endl;
+  // halfadder->toXml(cout);
 
-  cout << "\nContenu du <xor2>:" << endl;
-  xor2->toXml(cout);
+  // TME 8-10
 
-  cout << "\nContenu du <halfadder>:" << endl;
-  halfadder->toXml(cout);
+  QApplication app(argc, argv);
 
-  return 0;
+  CellViewer cellViwer;
+  cellViwer.show();
+
+  return app.exec();
 }
