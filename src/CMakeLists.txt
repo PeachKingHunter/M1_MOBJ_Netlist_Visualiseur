@@ -43,6 +43,8 @@
                                       CellViewer.h
                                       SaveCellDialog.h
                                       OpenCellDialog.h
+                                      InstancesWidget.h
+                                      InstancesModel.h
                        )
 
                     set( cpps         Indentation.cpp
@@ -67,6 +69,8 @@
                                       CellViewer.cpp
                                       SaveCellDialog.cpp
                                       OpenCellDialog.cpp
+                                      InstancesWidget.cpp
+                                      InstancesModel.cpp
                                       Main.cpp
                        )
 

@@ -22,6 +22,7 @@ CellViewer::CellViewer(QWidget *parent)
   cellWidget_ = new CellWidget();
   saveCellDialog_ = new SaveCellDialog();
   OpenCellDialog_ = new OpenCellDialog();
+  instancesWidget_ = new InstancesWidget();
   setCentralWidget(cellWidget_);
 
   // Créer le menu au dessus
@@ -90,4 +91,8 @@ void CellViewer::openCell() { // TODO
   // Ajout en focus
   if (cell != NULL)
     setCell(cell);
+}
+
+void CellViewer::showInstancesWidget(){
+    std::cout << "bouton widget clické\n";
 }
