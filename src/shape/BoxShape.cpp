@@ -26,7 +26,7 @@ BoxShape::~BoxShape() {
 Box BoxShape::getBoundingBox() const { return *box_; }
 
 void BoxShape::toXml ( std::ostream& stream ) const {
-  stream << "<box x1=" << box_->getX1() << " y1=" << box_->getY1() <<" x2=" <<  box_->getX2() << " y2=" << box_->getY2()  << "/>" << std::endl;
+  stream << "<box x1=\"" << box_->getX1() << "\" y1=\"" << box_->getY1() <<"\" x2=\"" <<  box_->getX2() << "\" y2=\"" << box_->getY2()  << "\"/>" << std::endl;
 }
 
 BoxShape* BoxShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 

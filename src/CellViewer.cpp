@@ -2,18 +2,23 @@
 #include "CellWidget.h"
 
 #include <QWidget>
+#include <cstddef>
 #include <cstdio>
+#include <fstream>
 #include <iostream>
+
 #include <qmainwindow.h>
 
 #include <QAction>
 #include <QKeySequence>
 #include <QMenu>
 #include <QMenuBar>
+#include <string>
+
+using namespace std;
 
 CellViewer::CellViewer(QWidget *parent)
-    : QMainWindow(parent), cellWidget_(NULL), saveCellDialog_(NULL)
-{
+    : QMainWindow(parent), cellWidget_(NULL), saveCellDialog_(NULL) {
   cellWidget_ = new CellWidget();
   saveCellDialog_ = new SaveCellDialog();
   OpenCellDialog_ = new OpenCellDialog();
@@ -46,19 +51,43 @@ CellViewer::CellViewer(QWidget *parent)
   connect(action, SIGNAL(triggered()), this, SLOT(close()));
 }
 
-CellViewer::~CellViewer() {}                          // TODO
-Cell *CellViewer::getCell() const { return nullptr; } // TODO
-void CellViewer::setCell(Cell *) {}                   // TODO
-                                                      //
-void CellViewer::saveCell() {                         // TODO
+CellViewer::~CellViewer() {
+  delete cellWidget_;
+  delete saveCellDialog_;
+}
+
+Cell *CellViewer::getCell() const { return cell_; }
+void CellViewer::setCell(Cell *cell) { cell_ = cell; }
+void CellViewer::saveCell() {
   std::cout << "bouton save clické\n";
   QString msg = QString("Veuillez entrer un nom");
   saveCellDialog_->run(msg);
 
+  // Recup la cell
+  Cell *cell = getCell();
+  if (cell == nullptr)
+    return;
+
+  // SAve la cell
+  string name = "./cells/" + msg.toStdString() + ".xml";
+  ofstream file(name);
+  cell->toXml(file);
 }
 
 void CellViewer::openCell() { // TODO
-  std::cout << "bouton load clické\n";
+  std::cout << "bouton open clické\n";
   QString msg = QString("Veuillez entrer un nom");
   OpenCellDialog_->run(msg);
+  string name = msg.toStdString();
+
+  // Cherche si en mémoire
+  Cell *cell = Cell::find(name);
+
+  // Load la cell
+  if (cell == NULL)
+    cell = Cell::load(name);
+
+  // Ajout en focus
+  if (cell != NULL)
+    setCell(cell);
 }

@@ -30,7 +30,7 @@ ArcShape::~ArcShape() {
 Box ArcShape::getBoundingBox() const { return *box_; }
 
 void ArcShape::toXml ( std::ostream& stream ) const {
-  std::cout << "<Arc x1=" << box_->getX1() << " y1=" << box_->getY1() <<" x2=" <<  box_->getX2() << " y2=" << box_->getY2() << " start=" << start_ << " span=" << span_ << "/>" << std::endl;
+  stream << "<Arc x1=\"" << box_->getX1() << "\" y1=\"" << box_->getY1() <<"\" x2=\"" <<  box_->getX2() << "\" y2=\"" << box_->getY2() << "\" start=\"" << start_ << "\" span=\"" << span_ << "\"/>" << std::endl;
 }
 
 ArcShape* ArcShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader )

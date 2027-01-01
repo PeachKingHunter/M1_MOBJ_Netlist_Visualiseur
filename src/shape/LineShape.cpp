@@ -19,7 +19,7 @@ LineShape::~LineShape() {}
 Box LineShape::getBoundingBox() const { return Box(x1_, y1_, x2_, y2_); }
 
 void LineShape::toXml ( std::ostream& stream ) const {
-  std::cout << "<line x1=" << x1_ << " y1=" << y1_ <<" x2=" << x2_ << " y2=" << y2_  << "/>" << std::endl;
+  stream << "<line x1=\"" << x1_ << "\" y1=\"" << y1_ <<"\" x2=\"" << x2_ << "\" y2=\"" << y2_  << "\"/>" << std::endl;
 }
 
 LineShape* LineShape::fromXml ( Symbol* symbol, xmlTextReaderPtr reader ) 

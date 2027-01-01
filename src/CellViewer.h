@@ -22,6 +22,7 @@ class CellViewer : public QMainWindow {
             // void      showCellsLib        ();  // TME9+.
             // void      showInstancesWidget ();  // TME9+.
   private:
+    Cell *cell_;
     CellWidget*      cellWidget_;
     // CellsLib*        cellsLib_;         // TME9+.
     // InstancesWidget* instancesWidget_;  // TME9+.

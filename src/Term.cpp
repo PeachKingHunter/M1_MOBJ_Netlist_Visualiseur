@@ -1,6 +1,7 @@
 #include "Term.h"
 #include "Cell.h"
 #include "Net.h"
+#include <iostream>
 #include <ostream>
 #include "Instance.h"
 #include <ostream>
@@ -53,8 +54,12 @@ Cell*              Term::getOwnerCell () const{
 };
 
 void Term::toXml ( std::ostream& stream ) {
-  std::cout <<  "    <term name=\"" << this->getName() << "\"" ;
-  std::cout <<  " direction=\"" << (this->getDirection() == 1 ? "In" : "Out") << "/>" << std::endl;
+  stream <<  "    <term name=\"" << this->getName() << "\"" ;
+  stream <<  " direction=\"" << (this->getDirection() == 1 ? "In" : "Out") << "\"" ;
+  stream <<  " x=\"" << getPosition().getX() << "\"";
+  stream <<  " y=\"" << getPosition().getY() << "\"";
+  stream << " />" << std::endl;
+  std::cout << this->getDirection();
 }
 
 
@@ -100,7 +105,13 @@ Term::Type Term::toType (std::string) { // TODO
     return NULL;
   }
 
-  Term::Direction    Term::toDirection ( std::string ) {
+  Term::Direction    Term::toDirection ( std::string dir) {
+    if (dir == "Out")
+      return Term::Direction::Out;
+
+    if (dir == "In")
+      return Term::Direction::In; 
+
     return Term::Direction::Unknown; // TODO
   }
 
