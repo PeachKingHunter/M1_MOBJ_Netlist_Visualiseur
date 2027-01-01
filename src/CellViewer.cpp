@@ -1,5 +1,6 @@
 #include "CellViewer.h"
 #include "CellWidget.h"
+#include "CellsLib.h"
 
 #include <QWidget>
 #include <cstddef>
@@ -23,7 +24,10 @@ CellViewer::CellViewer(QWidget *parent)
   saveCellDialog_ = new SaveCellDialog();
   OpenCellDialog_ = new OpenCellDialog();
   instancesWidget_ = new InstancesWidget();
-  setCentralWidget(cellWidget_);
+  cellsLib_ = new CellsLib(this);
+
+  // setCentralWidget(cellWidget_);
+  setCentralWidget(cellsLib_);
 
   // Créer le menu au dessus
   QMenu *fileMenu = menuBar()->addMenu("&File");

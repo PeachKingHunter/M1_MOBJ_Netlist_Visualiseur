@@ -7,6 +7,8 @@
 #include "CellWidget.h"
 // #include "InstancesWidget.h"
 
+class CellsLib;
+
 using namespace Netlist;
 
 class CellViewer : public QMainWindow {
@@ -25,7 +27,7 @@ class CellViewer : public QMainWindow {
   private:
     Cell *cell_;
     CellWidget*      cellWidget_;
-    // CellsLib*        cellsLib_;         // TME9+.
+    CellsLib*        cellsLib_;         // TME9+.
     InstancesWidget* instancesWidget_;  // TME9+.
     SaveCellDialog*  saveCellDialog_;
     OpenCellDialog*  OpenCellDialog_;

@@ -58,6 +58,7 @@ namespace Netlist {
   {
     cell_ = cell;
     repaint();
+    paintEvent(nullptr);
   }
 
 
