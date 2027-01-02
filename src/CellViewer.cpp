@@ -26,16 +26,18 @@ CellViewer::CellViewer(QWidget *parent)
   cellWidget_ = new CellWidget();
   saveCellDialog_ = new SaveCellDialog();
   OpenCellDialog_ = new OpenCellDialog();
-  instancesWidget_ = new InstancesWidget();
 
-  cellsLib_ = new CellsLib(this);
+  instancesWidget_ = new InstancesWidget();
+  instancesWidget_->setCellViewer(this);
+
+  cellsLib_ = new CellsLib();
   cellsLib_->setCellViewer(this);
 
-  // setCentralWidget(cellWidget_);
+  setCentralWidget(cellWidget_);
   // setCentralWidget(cellsLib_);
-  setCentralWidget(instancesWidget_);
+  // setCentralWidget(instancesWidget_);
 
-  // Créer le menu au dessus
+  // Créer le menu au dessus avec file
   QMenu *fileMenu = menuBar()->addMenu("&File");
 
   // Ajout de ouvrir cell
@@ -60,6 +62,21 @@ CellViewer::CellViewer(QWidget *parent)
   action->setVisible(true);
   fileMenu->addAction(action);
   connect(action, SIGNAL(triggered()), this, SLOT(close()));
+
+  // Ajout de window dans le menu au dessus
+  QMenu *windowMenu = menuBar()->addMenu("&Window");
+
+  action = new QAction("Cells in memory", this);
+  action->setShortcut(QKeySequence("Ctrl+C"));
+  action->setVisible(true);
+  windowMenu->addAction(action);
+  connect(action, SIGNAL(triggered()), this, SLOT(showCellsLib()));
+
+  action = new QAction("Instances in current cell", this);
+  action->setShortcut(QKeySequence("Ctrl+I"));
+  action->setVisible(true);
+  windowMenu->addAction(action);
+  connect(action, SIGNAL(triggered()), this, SLOT(showInstancesWidget()));
 }
 
 CellViewer::~CellViewer() {
@@ -71,6 +88,7 @@ Cell *CellViewer::getCell() const { return cell_; }
 void CellViewer::setCell(Cell *cell) {
   cell_ = cell;
   cellWidget_->setCell(cell);
+  instancesWidget_->setCell(cell);
 }
 
 // Fonctions appelé sur l'appuie d'un bouton
@@ -128,5 +146,13 @@ void CellViewer::openCell() {
 }
 
 void CellViewer::showInstancesWidget() {
-  std::cout << "-> Button appuyé: Show Widget" << std::endl << std::endl;
+  std::cout << "-> Show Widget" << std::endl << std::endl;
+  instancesWidget_->show();
 }
+
+void CellViewer::showCellsLib() {
+  std::cout << "-> Show CellsLib" << std::endl << std::endl;
+  cellsLib_->show();
+
+}
+

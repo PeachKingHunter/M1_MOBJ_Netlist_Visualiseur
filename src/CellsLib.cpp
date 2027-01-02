@@ -23,6 +23,11 @@ CellsLib::CellsLib(QWidget *parent)
   // Load connect func
   connect(load_, SIGNAL(clicked()), this, SLOT(load()));
 
+
+  setAttribute(Qt::WA_QuitOnClose, false);
+  setAttribute(Qt::WA_DeleteOnClose, false);
+  setContextMenuPolicy(Qt::ActionsContextMenu);
+
   // Paramètre view
   view_->setModel(baseModel_);
   view_->verticalHeader()->hide();
@@ -72,6 +77,4 @@ void CellsLib::load() {
   std::cout << "Cell name: " << cell->getName() << std::endl;
   cellViewer_->setCell(cell);
   std::cout << "Cell loaded" << std::endl << std::endl;
-
-  // Ouvre le une autre interface TODO
 }

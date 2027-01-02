@@ -5,12 +5,13 @@
 #include <QTableView>
 #include <QPushButton>
 
+#include "InstancesModel.h"
+
 namespace Netlist{
   class Cell;
 }
 
 class CellViewer;
-class InstancesModel;
 
 class InstancesWidget : public QWidget {
     Q_OBJECT;
@@ -27,5 +28,9 @@ class InstancesWidget : public QWidget {
             QTableView*     view_;
             QPushButton*    load_;
 };
+
+inline  void InstancesWidget::setCell         ( Netlist::Cell* cell) {
+  baseModel_->setCell(cell);
+}
 
 #endif

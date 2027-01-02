@@ -1,7 +1,10 @@
 #include "Cell.h"
 #include "InstancesWidget.h"
 #include "OpenCellDialog.h"
+
 #include "QMainWindow"
+#include "QStackedWidget"
+
 #include "SaveCellDialog.h"
 // #include "CellLibs.h"
 #include "CellWidget.h"
@@ -26,8 +29,9 @@ public slots:
   void saveCell();
   void openCell();
 
-  // void      showCellsLib        ();  // TME9+.
   void showInstancesWidget(); // TME9+.
+  void showCellsLib();        // TME9+.
+
 private:
   Cell *cell_;
   CellWidget *cellWidget_;
@@ -35,4 +39,5 @@ private:
   InstancesWidget *instancesWidget_; // TME9+.
   SaveCellDialog *saveCellDialog_;
   OpenCellDialog *OpenCellDialog_;
+  QStackedWidget *pages_;
 };
