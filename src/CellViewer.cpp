@@ -32,7 +32,8 @@ CellViewer::CellViewer(QWidget *parent)
   cellsLib_->setCellViewer(this);
 
   // setCentralWidget(cellWidget_);
-  setCentralWidget(cellsLib_);
+  // setCentralWidget(cellsLib_);
+  setCentralWidget(instancesWidget_);
 
   // Créer le menu au dessus
   QMenu *fileMenu = menuBar()->addMenu("&File");
@@ -77,7 +78,11 @@ void CellViewer::saveCell() {
   std::cout << "-> Button appuyé: Save Cell\n";
 
   QString msg = QString("Veuillez entrer un nom");
-  saveCellDialog_->run(msg);
+  int res = saveCellDialog_->run(msg);
+  if (res == 0) {
+    std::cout << "Cancelled" << std::endl;
+    return;
+  }
 
   // Recup la cell
   std::cout << "Récupère la cell en mémoire" << std::endl;
@@ -94,11 +99,15 @@ void CellViewer::saveCell() {
             << std::endl;
 }
 
-void CellViewer::openCell() { // TODO
+void CellViewer::openCell() {
   std::cout << "-> Button appuyé: Open Cell\n";
 
   QString msg = QString("Veuillez entrer un nom");
-  OpenCellDialog_->run(msg);
+  int res = OpenCellDialog_->run(msg);
+  if (res == 0) {
+    std::cout << "Cancelled" << std::endl;
+    return;
+  }
   string name = msg.toStdString();
 
   // Cherche si en mémoire

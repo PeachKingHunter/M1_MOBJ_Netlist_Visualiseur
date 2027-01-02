@@ -52,6 +52,7 @@ const QString OpenCellDialog :: getCellName () const
 void OpenCellDialog :: setCellName ( const QString & name )
     { return lineEdit_ -> setText ( name ); }
 
+// Renvoie 1 si bouton ok sinon 0
 bool OpenCellDialog :: run ( QString & name )
     {
     setCellName ( name );

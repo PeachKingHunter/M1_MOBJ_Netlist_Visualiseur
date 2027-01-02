@@ -13,18 +13,23 @@
 #include <qpushbutton.h>
 #include <qtableview.h>
 
-CellsLib::CellsLib(QWidget *parent) {
-  baseModel_ = new CellsModel(this);
-
-  load_ = new QPushButton("Load", this);
+CellsLib::CellsLib(QWidget *parent) 
+ : QWidget ( parent )
+   , cellViewer_(nullptr)
+   , baseModel_(new CellsModel(this))
+   ,view_(new QTableView(this))
+   , load_(new QPushButton("Load", this))
+{
+  // Load connect func
   connect(load_, SIGNAL(clicked()), this, SLOT(load()));
 
-  view_ = new QTableView(this);
+  // Paramètre view
   view_->setModel(baseModel_);
   view_->verticalHeader()->hide();
   view_->horizontalHeader()->setResizeMode(QHeaderView::Stretch);
   view_->setSelectionMode(QAbstractItemView::SingleSelection);
 
+  // Créer le layout vertical
   QVBoxLayout *vLayout = new QVBoxLayout(this);
   setLayout(vLayout);
 
